@@ -1,0 +1,21 @@
+{
+  "base_config": "pi05_libero",
+  "changes": {
+    "model": "gemma_2b_lora + gemma_300m_lora (openpi low-mem)",
+    "ema_decay": null,
+    "freeze_filter": "LoRA (openpi get_freeze_filter)",
+    "batch_size": 32
+  },
+  "bookkeeping": {
+    "keep_period": 10000
+  },
+  "batch_size": 32,
+  "num_train_steps": 30000,
+  "lr_schedule": "CosineDecaySchedule(warmup_steps=10000, peak_lr=5e-05, decay_steps=1000000, decay_lr=5e-05)",
+  "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)",
+  "seed": 42,
+  "num_workers": 2,
+  "save_interval": 1000,
+  "log_interval": 100,
+  "weight_loader": "CheckpointWeightLoader(params_path='gs://openpi-assets/checkpoints/pi05_base/params')"
+}
