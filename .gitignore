@@ -1,0 +1,7 @@
+/openpi/
+/pi05_home/
+/venvs/
+/wandb/
+.env
+__pycache__/
+*.pyc
